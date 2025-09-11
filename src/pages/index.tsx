@@ -1,20 +1,7 @@
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export default function Home() {
-  const numbers = () => {
-    for (let i = 0; i <= 100; i++) {
-        if (i % 2 == 0 && i % 5 == 0) {
+  const numbers = (limit: number):void => {
+    for (let i = 0; i <= limit; i++) {
+        if (i % 3 == 0 && i % 5 == 0) {
             console.log(i,'Fizz');
         } else if (i % 3 == 0) {
             console.log(i,'Buzz')
@@ -23,10 +10,10 @@ export default function Home() {
         }
     }
 }
-numbers()
+numbers(100)
   return (
-    <section>
-      <h1>Fizz buzz</h1>
+    <section className="flex justify-center items-center h-screen">
+      <h1 className="cursor-pointer hover:text-blue-500 ease-in-out duration-300">Fizz buzz</h1>
     </section>
   );
 }
